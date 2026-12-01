@@ -5,6 +5,11 @@ export default defineNuxtConfig({
   ssr: false,
   pages: false,
   css: ['~/assets/main.css'],
+  dev: {
+    sourcemap: {
+      css: true,
+    },
+  },
   vite: {
     build: {
       modulePreload: false,
