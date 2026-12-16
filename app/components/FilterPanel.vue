@@ -145,12 +145,12 @@ const isOpen = ref(true)
 
 <template>
   <div class="filter-panel">
-    <div class="filter-header" @click="isOpen = !isOpen">
-      <span class="filter-title">⚙ Filters</span>
-      <span class="filter-toggle">{{ isOpen ? '▲' : '▼' }}</span>
-    </div>
+    <button class="filter-header" type="button" :aria-expanded="isOpen" aria-controls="filter-body" @click="isOpen = !isOpen">
+      <span class="filter-title"><span class="filter-icon" aria-hidden="true">⌘</span> Filter stats</span>
+      <span class="filter-toggle">{{ isOpen ? '−' : '+' }}</span>
+    </button>
 
-    <div v-if="isOpen" class="filter-body">
+    <div v-if="isOpen" id="filter-body" class="filter-body">
       <div class="filter-section">
         <div class="section-label">
           Channels
@@ -176,7 +176,7 @@ const isOpen = ref(true)
 
         <div class="topn-row">
           <span class="topn-label">Top channels</span>
-          <select v-model.number="filters.topNChannels" class="topn-select">
+          <select v-model.number="filters.topNChannels" class="topn-select" aria-label="Top channels">
             <option
               v-for="opt in topNOptions"
               :key="opt.label"
@@ -239,7 +239,7 @@ const isOpen = ref(true)
           <button class="chip-btn" :class="{ active: isPresetActive('all') }" @click="applyDatePreset('all')">All Time</button>
         </div>
         <div class="date-range">
-          <select v-model="filters.startMonth">
+          <select v-model="filters.startMonth" aria-label="Start month">
             <option
               v-for="m in monthOptions"
               :key="m.value"
@@ -248,7 +248,7 @@ const isOpen = ref(true)
             >{{ m.label }}</option>
           </select>
           <span class="range-separator">→</span>
-          <select v-model="filters.endMonth">
+          <select v-model="filters.endMonth" aria-label="End month">
             <option
               v-for="m in monthOptions"
               :key="m.value"
@@ -268,13 +268,15 @@ const isOpen = ref(true)
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .filter-header {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 15px 20px;
   cursor: pointer;
   user-select: none;
   border-bottom: 1px solid var(--border);
@@ -282,8 +284,9 @@ const isOpen = ref(true)
 }
 .filter-header:hover { background: var(--bg-card-hover); }
 
-.filter-title { font-weight: 600; color: var(--text-bright); font-size: 13px; }
-.filter-toggle { color: var(--text-muted); font-size: 11px; }
+.filter-title { font-weight: 700; color: var(--text-bright); font-size: 14px; text-align: left; }
+.filter-icon { display: inline-grid; place-items: center; width: 27px; height: 27px; margin-right: 8px; border-radius: 8px; background: #392653; color: #d6bdff; }
+.filter-toggle { color: var(--text-muted); font-size: 20px; line-height: 1; }
 
 .filter-body {
   display: grid;
@@ -292,7 +295,7 @@ const isOpen = ref(true)
 }
 
 .filter-section {
-  padding: 14px 16px;
+  padding: 18px 20px;
   border-right: 1px solid var(--border);
 }
 .filter-section:last-child { border-right: none; }
@@ -310,11 +313,11 @@ const isOpen = ref(true)
 }
 
 .chip-btn {
-  font-size: 10px;
+  font-size: 11px;
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 1px 8px;
+  padding: 3px 9px;
   color: var(--text-muted);
   transition: all 0.15s;
   cursor: pointer;
